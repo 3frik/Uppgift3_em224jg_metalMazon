@@ -309,7 +309,7 @@ header{
     min-height: 100vh;
     padding-top: 120px;
     color: var(--textColor2);
-    padding-bottom: 0px;
+    padding-bottom: 0;
 
     .whitespaceArea{
         display:none;
@@ -392,11 +392,11 @@ footer{
 }
 
 @keyframes fadeIn{
-    0%{opacity: 0; transform: scale(0.4)}
-    10%{opacity:0; transform: scale(0.4)}
-    30%{opacity: 100%; transform: scale(1)}
-    80%{opacity: 100%; transform: scale(1)}
-    95%{opacity: 0; transform: scale(0.4)}
+    0%{opacity: 0; transform: scale(0.4);}
+    10%{opacity:0; transform: scale(0.4);}
+    30%{opacity: 1; transform: scale(1);}
+    80%{opacity: 1; transform: scale(1);}
+    95%{opacity: 0; transform: scale(0.4);}
 }
 
 /* URGENT SERVICE */
@@ -510,9 +510,9 @@ span.urgent{
 }
 
 @keyframes slideIn{
-    0%{ transform:translateX(-100vw) }
-    10%{ transform:translateX(-100vw) }
-    20%{ transform:translateX(0) }
+    0%{ transform:translateX(-100vw);}
+    10%{ transform:translateX(-100vw);}
+    20%{ transform:translateX(0);}
 }
 
 /*CUSTOMERS*/
