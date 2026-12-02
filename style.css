@@ -58,6 +58,19 @@ body{
             background-color: var(--bgcolor2);    
         }
     }
+
+    .normalLink{
+        color:var(--menuBgColor);
+        background-color: transparent;
+        display:inline;
+
+        &:hover{
+            background-color: transparent;
+            color:var(--menuBgColor);
+            font-weight: bolder;
+        }
+    }
+
     
     p{
         padding-top: var(--paddingSmall);
