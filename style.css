@@ -120,6 +120,11 @@ body{
             width:auto;
         }
     }
+
+    button{
+        border:none;
+        background-color: transparent;
+    }
     
     form{
         padding:5vh;
@@ -142,7 +147,6 @@ body{
         }
         
         button{
-            border:none;
             background-color: var(--menuBgContrastColor);
             color:var(--textColor);
             transition: background-color 0.5s;
@@ -199,7 +203,7 @@ header{
         order:1;
     }
     
-    span{
+    button{
         order:2;
     }
 
@@ -240,6 +244,7 @@ header{
         }
         
         /* When tapping on the hamburguer icon the options appear */
+        /*not as a button with focus because it activates the mobile view in desktop size when tabbing on the not rendered button*/
         &:hover #navMenu{
             display:block;
         }   
@@ -258,7 +263,7 @@ header{
         bottom:auto;
         transition: transform 0.5s;
         
-        span{
+        button{
             order: 3;
         }
         
@@ -301,20 +306,21 @@ header{
 #contentArea{
     display: grid;
     grid-template-columns: 1fr;
+    min-height: 100vh;
     padding-top: 120px;
     color: var(--textColor2);
-    padding-bottom: 80px;
+    padding-bottom: 0px;
 
     .whitespaceArea{
         display:none;
         flex-direction: column;
         justify-content:end;
         padding:var(--paddingBig);
-        height:80vh;
     }
     #content {
         width:100%;
-        height:100vh;
+        display:flex;
+        flex-direction: column;
         margin-top: var(--paddingSmall);
     }
     #realContent{
@@ -336,23 +342,6 @@ header{
     }
 }
 
-#topAnchor{
-    position:fixed;
-    bottom:var(--paddingBig);
-    right:var(--paddingBig);
-    border-radius: 50%;
-
-    &:hover{
-        background-color: var(--menuBgColor);
-        border: 1px solid var(--menuBgContrastColor);
-    }
-
-    .smallIcon{
-        width:var(--paddingBig);
-        height: var(--paddingBig);;
-    }
-}
-
 /* FOOTER */
 footer{
     background-color: var(--menuBgColor);
@@ -360,7 +349,7 @@ footer{
     flex-direction: row;
     align-items: center;
     padding:var(--paddingSmall);
-    margin-top: var(--paddingBig);
+    margin-top: auto;
     padding-bottom:100px;
     p{
         font-size: smaller;
@@ -421,7 +410,6 @@ span.urgent{
     grid-template-columns: auto auto;
     gap:var(--paddingSmall);
     column-gap: 50px;
-    list-style-type:circle;
     
     li{
         align-items: center;
@@ -473,7 +461,7 @@ span.urgent{
         background-color: var(--bgcolor);
         padding-top:100px;
     
-        h1{
+        h2{
             font-size: 2rem;
             margin: 0;
             width:100%;
@@ -481,45 +469,43 @@ span.urgent{
         }
 
         @media screen and (min-width:900px){
-            h1{
+            h2{
                 font-size: 3rem;
             }
         }
-            
-                
-                .productCard{
-                    background-color: var(--menuBgColor2);
-                    margin:var(--paddingSmall);
-                    padding:var(--paddingSmall);
-                    display: flex;
-                    flex-direction: column;
-                    justify-content:baseline;
-                    height:100%;
+
+        .productCard{
+            background-color: var(--menuBgColor2);
+            margin:var(--paddingSmall);
+            padding:var(--paddingSmall);
+            display: flex;
+            flex-direction: column;
                     
-                    img{
-                        max-height: 45vh;
-                        width:100%;
-                        align-self: center;
-                    }
+            img{
+                max-height: 45vh;
+                width:100%;
+                align-self: center;
+                object-fit:contain;
+            }
                     
-                    p, h1{
-                        padding:3px;
-                        text-align: start;
-                        width:100%;
-                    }
+            p, h2{
+                padding:3px;
+                text-align: start;
+                width:100%;
+            }
                     
-                    a{
-                        background-color: var(--menuBgContrastColor);
-                        color:var(--textColor);
-                        align-self: flex-end;
-                        align-items: center;
-                        margin-top: 15px;
-                        padding: var(--paddingBig);
-                    }
-                    a:hover{
-                        background-color: black;   
-                    }
-                }
+            a{
+                background-color: var(--menuBgContrastColor);
+                color:var(--textColor);
+                align-self: flex-end;
+                align-items: center;
+                margin-top: 15px;
+                padding: var(--paddingBig);
+            }
+            a:hover{
+                background-color: black;   
+            }
+        }
     }
 }
 
